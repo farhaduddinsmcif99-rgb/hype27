@@ -1,0 +1,125 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserSummary = 
+ record {
+   bio: text;
+   isOnboarded: bool;
+   "principal": principal;
+   profileImageId: opt ImageBlob;
+   username: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   bio: text;
+   coverImageId: opt ImageBlob;
+   createdAt: Timestamp;
+   followerCount: nat;
+   followingCount: nat;
+   isBanned: bool;
+   isOnboarded: bool;
+   "principal": principal;
+   profileImageId: opt ImageBlob;
+   username: text;
+ };
+type Timestamp = int;
+type Post = 
+ record {
+   authorPrincipal: principal;
+   commentCount: nat;
+   createdAt: Timestamp;
+   id: Id;
+   imageIds: vec ImageBlob;
+   isDeleted: bool;
+   isRemoved: bool;
+   likedBy: vec principal;
+   reportCount: nat;
+   "text": text;
+ };
+type NotificationType = 
+ variant {
+   commented;
+   followed;
+   liked;
+ };
+type NotificationPublic = 
+ record {
+   actorPrincipal: principal;
+   createdAt: Timestamp;
+   id: Id;
+   isRead: bool;
+   notificationType: NotificationType;
+   postId: opt Id;
+   recipientPrincipal: principal;
+ };
+type ImageBlob = blob;
+type Id = nat;
+type Comment = 
+ record {
+   authorPrincipal: principal;
+   createdAt: Timestamp;
+   id: Id;
+   postId: Id;
+   "text": text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addComment: (postId: Id, "text": text) -> (Comment);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  banUser: (p: principal) -> ();
+  createPost: ("text": text, imageIds: vec ImageBlob) -> (Post);
+  deletePost: (postId: Id) -> ();
+  editPost: (postId: Id, newText: text, newImageIds: vec ImageBlob) -> (Post);
+  followUser: (target: principal) -> ();
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getComments: (postId: Id) -> (vec Comment) query;
+  getFollowers: (p: principal) -> (vec UserSummary) query;
+  getFollowing: (p: principal) -> (vec UserSummary) query;
+  getNotifications: () -> (vec NotificationPublic) query;
+  getPosts: (offset: nat, limit: nat) -> (vec Post) query;
+  getProfile: (p: principal) -> (opt UserProfile) query;
+  getRecentPosts: (limit: nat) -> (vec Post) query;
+  getReportedPosts: () -> (vec Post) query;
+  hasAdmin: () -> (bool) query;
+  isCallerAdmin: () -> (bool) query;
+  isFollowing: (target: principal) -> (bool) query;
+  isUserBanned: (p: principal) -> (bool) query;
+  isUsernameAvailable: (username: text) -> (bool) query;
+  likePost: (postId: Id) -> (Post);
+  markNotificationsRead: (ids: vec Id) -> ();
+  removePost: (postId: Id) -> ();
+  reportPost: (postId: Id, reason: text) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  searchPosts: (keyword: text) -> (vec Post) query;
+  searchUsers: (keyword: text) -> (vec UserSummary) query;
+  unbanUser: (p: principal) -> ();
+  unfollowUser: (target: principal) -> ();
+  updateProfile: (username: text, bio: text, profileImageId: opt ImageBlob,
+   coverImageId: opt ImageBlob) -> (UserProfile);
+}

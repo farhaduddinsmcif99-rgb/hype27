@@ -1,0 +1,30 @@
+{
+  "overview": "Hype27 is a modern social media platform that blends the best of Twitter/X and Facebook. Built with a dark glassmorphic design featuring electric blue and neon purple accents, it lets you share posts, follow people, explore trending content, and manage communities — all deployed on the Internet Computer for free.",
+  "features": [
+    "Internet Identity authentication with onboarding flow",
+    "User profiles with cover image, bio, avatar, follower/following counts",
+    "Home feed with text + image posts, likes, comments, infinite scroll",
+    "Follow/unfollow users with @mention support",
+    "Search users and posts by keyword",
+    "Notifications page for follows, likes, and comments",
+    "Explore page with recent public posts and search",
+    "Admin dashboard with report management and user bans",
+    "Dark mode default with light mode toggle",
+    "Responsive design — sidebar on desktop, bottom nav on mobile",
+    "Glassmorphic card design with smooth animations",
+    "Image uploads for profiles and posts via object storage"
+  ],
+  "category": "social",
+  "tags": [
+    "social-media",
+    "hype27",
+    "feed",
+    "profiles",
+    "posts",
+    "dark-mode",
+    "glassmorphism",
+    "community",
+    "internet-computer"
+  ],
+  "last_updated": "2026-05-14T12:43:55.520Z"
+}

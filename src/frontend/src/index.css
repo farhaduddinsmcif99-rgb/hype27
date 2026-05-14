@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans";
+    --font-body: "General Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.625rem;
+
+    --background: 0.08 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.12 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.15 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.65 0.18 220;
+    --primary-foreground: 0.05 0 0;
+
+    --secondary: 0.65 0.22 300;
+    --secondary-foreground: 0.05 0 0;
+    --muted: 0.35 0 0;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.65 0.18 220;
+    --accent-foreground: 0.05 0 0;
+
+    --destructive: 0.6 0.2 25;
+    --destructive-foreground: 0.95 0 0;
+
+    --border: 0.2 0 0;
+    --input: 0.18 0 0;
+    --ring: 0.65 0.18 220;
+
+    --chart-1: 0.65 0.18 220;
+    --chart-2: 0.65 0.22 300;
+    --chart-3: 0.6 0.15 120;
+    --chart-4: 0.7 0.12 30;
+    --chart-5: 0.75 0.1 280;
+
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.65 0.18 220;
+    --sidebar-primary-foreground: 0.05 0 0;
+    --sidebar-accent: 0.65 0.22 300;
+    --sidebar-accent-foreground: 0.05 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.65 0.18 220;
+  }
+
+  .dark {
+    --background: 0.08 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.12 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.15 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.65 0.18 220;
+    --primary-foreground: 0.05 0 0;
+
+    --secondary: 0.65 0.22 300;
+    --secondary-foreground: 0.05 0 0;
+    --muted: 0.35 0 0;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.65 0.18 220;
+    --accent-foreground: 0.05 0 0;
+
+    --destructive: 0.6 0.2 25;
+    --destructive-foreground: 0.95 0 0;
+
+    --border: 0.2 0 0;
+    --input: 0.18 0 0;
+    --ring: 0.65 0.18 220;
+
+    --chart-1: 0.65 0.18 220;
+    --chart-2: 0.65 0.22 300;
+    --chart-3: 0.6 0.15 120;
+    --chart-4: 0.7 0.12 30;
+    --chart-5: 0.75 0.1 280;
+
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.65 0.18 220;
+    --sidebar-primary-foreground: 0.05 0 0;
+    --sidebar-accent: 0.65 0.22 300;
+    --sidebar-accent-foreground: 0.05 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.65 0.18 220;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-xl bg-black/20 border border-white/10;
+  }
+
+  .glow-electric {
+    @apply shadow-lg shadow-cyan-500/20;
+  }
+
+  .glow-purple {
+    @apply shadow-lg shadow-purple-500/20;
+  }
+
+  .glow-electric-sm {
+    @apply shadow-md shadow-cyan-500/10;
+  }
+
+  .glow-pulse {
+    animation: glow-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-fast {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-slow {
+    transition: all 0.5s ease-in-out;
+  }
+}
